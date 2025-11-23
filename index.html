@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title> Menu for vip  | Chef's Notes</title>
+    <!-- Google Fonts: Cormorant Garamond (Serif for elegance) & Montserrat (Sans for UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #f2f2f2;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ui-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .menu-paper {
+            background-color: #fdfbf7;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239C92AC' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .gold-accent {
+            color: #c5a059;
+        }
+        
+        .chef-note-btn {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f0f0f0;
+            color: #555;
+            border: 1px solid #ddd;
+            border-radius: 9999px;
+            padding: 8px 16px; 
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        @media (min-width: 768px) {
+            .chef-note-btn {
+                padding: 4px 14px;
+                font-size: 0.7rem;
+                margin-top: 12px;
+            }
+        }
+
+        .chef-note-btn:active {
+            background-color: #ccc;
+            transform: scale(0.98);
+        }
+
+        .chef-note-btn:hover {
+            background-color: #1a1a1a;
+            color: #fff;
+            border-color: #1a1a1a;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        #modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        #modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform: translate(-50%, -50%) translateY(20px) scale(0.95);
+            opacity: 0;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        #modal-content.show {
+            transform: translate(-50%, -50%) translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        @media print {
+            @page { margin: 0; size: auto; }
+            body { background-color: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .menu-paper { box-shadow: none; width: 100%; max-width: 100%; margin: 0; padding: 1.5cm; min-height: 100vh; }
+            .print-text-xs { font-size: 0.75rem !important; }
+            .print-p-0 { padding: 0 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-3 md:py-12 md:px-4">
+
+    <!-- Main Menu Container -->
+    <main class="menu-paper w-full max-w-2xl p-6 md:p-20 mx-auto relative rounded-sm">
+        <div class="border-double border-4 border-gray-200 h-full w-full p-4 md:p-10 print-p-0">
+            
+            <!-- Header -->
+            <header class="text-center mb-10 md:mb-16">
+                <p class="ui-font text-[10px] tracking-[0.3em] uppercase text-gray-400 mb-3 md:mb-4 font-medium">Chef's Tasting Menu</p>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-medium tracking-wide mb-4 md:mb-6 italic text-gray-800 leading-tight">Seasonal Epiphany</h1>
+                <div class="w-12 h-px bg-gold-accent mx-auto mb-6"></div>
+                <p class="ui-font text-sm md:text-xs text-gray-500 font-light max-w-md mx-auto leading-relaxed px-2 print-text-xs">
+                    This menu is our tribute to the finest ingredients. Click <span class="font-medium text-gray-700">"Chef's Notes"</span> below each dish to reveal its flavor profile and story.
+                </p>
+            </header>
+
+            <!-- Course List -->
+            <section id="course-list" class="space-y-8 md:space-y-10 text-center">
+
+                <!-- 1. Seasonal Sashimi Selection -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">1. Seasonal Sashimi Selection</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        Sourced directly from the day’s fishing boats. Meticulously aged or sliced <i>à la minute</i> to unveil the ocean’s most pristine sweetness.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-1')">Chef's Notes</button>
+                </article>
+
+                <!-- 2. Hokkaido Scallop Nigiri -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">2. Hokkaido Scallop Nigiri</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        A pristine jewel from Hokkaido. Its velvety texture achieves a sublime balance with the nuanced acidity of our signature vinegar rice.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-2')">Chef's Notes</button>
+                </article>
+
+                <!-- 3. Binchotan-Grilled Kuruma Prawn -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">3. Binchotan-Grilled Kuruma Prawn</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        Seared over high-heat Binchotan charcoal. The intense flame locks in succulent juices, while the shell infuses the meat with a captivating, smoky aroma.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-3')">Chef's Notes</button>
+                </article>
+
+                <!-- 4. Zucchini & Matured Parmesan -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">4. Zucchini & Matured Parmesan</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        Moisture-rich zucchini topped with shavings of matured Parmesan. The warmth releases a nutty fragrance that intertwines with the vegetable’s crispness.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-4')">Chef's Notes</button>
+                </article>
+
+                <!-- 5. Penghu Squid Isobe-age -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">5. Penghu Squid <i>Isobe-age</i></h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        Wild-caught squid enveloped in a light, nori-infused batter. A textural masterpiece embodying the quintessential taste of the tide.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-5')">Chef's Notes</button>
+                </article>
+
+                <!-- 6. Aburi Engawa Hand Roll -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">6. Aburi Engawa Hand Roll</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        Decadent flounder fin caressed by open flame to release its aromatic oils. Cradled in crisp nori for a melt-in-your-mouth sensation.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-6')">Chef's Notes</button>
+                </article>
+
+                <!-- 7. Velouté of Wild Barracuda -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">7. Velouté of Wild Barracuda</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        Wild barracuda meat is charcoal-grilled to unlock its aroma, then slow-simmered to create a milky-white elixir rich in collagen.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-7')">Chef's Notes</button>
+                </article>
+
+                <!-- 8. Salt-Grilled Kinki -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">8. Salt-Grilled Kinki</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        The "Ruby of the Sea." This prized catch boasts luscious fat and delicate texture. Simply grilled with sea salt to highlight its sophisticated umami profile.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-8')">Chef's Notes</button>
+                </article>
+
+                <!-- 9. Artisanal Seafood Sausage -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">9. Artisanal Seafood Sausage</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        A perfect marriage of land and sea. Handcrafted using a blend of premium pork and fresh seafood mousse, bursting with oceanic flavors.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-9')">Chef's Notes</button>
+                </article>
+
+                <!-- 10. Main Course (Special Section) -->
+                <article class="course-item py-6 md:py-8 bg-gray-50/70 rounded-lg border border-gray-100">
+                    <div class="ui-font text-[10px] text-gray-400 mb-6 tracking-[0.2em] uppercase font-medium">— Entrée Selection —</div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">Kombu-Aged Braised Beef</h3>
+                        <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 mb-3 print-text-xs">
+                            Prime beef wrapped in Hokkaido kombu and slow-braised. The kelp’s natural umami tenderizes the meat, infusing it with a poetic harmony of land and sea.
+                        </p>
+                        <button class="chef-note-btn" onclick="openModal('course-10a')">Chef's Notes</button>
+                    </div>
+                    
+                    <div class="text-sm text-gold-accent my-6 font-serif italic opacity-60">~ or ~</div>
+
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">Charcoal-Grilled Iberico Pork</h3>
+                        <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 mb-3 print-text-xs">
+                            Spain’s national treasure, renowned for its acorn-fed richness. Masterfully grilled to retain a rose-hued center, offering a texture rivaling the finest Wagyu.
+                        </p>
+                        <button class="chef-note-btn" onclick="openModal('course-10b')">Chef's Notes</button>
+                    </div>
+                </article>
+
+                <!-- 11. Caramel Cloud Brûlée -->
+                <article class="course-item">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-2 text-gray-800">11. Caramel Cloud Brûlée</h3>
+                    <p class="ui-font text-sm md:text-xs text-gray-500 leading-relaxed font-light px-2 md:px-6 print-text-xs">
+                        A contemporary interpretation. An airy, cloud-like custard infused with slow-cooked caramel notes, blending for a sublime, lingering finish.
+                    </p>
+                    <button class="chef-note-btn" onclick="openModal('course-11')">Chef's Notes</button>
+                </article>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="text-center mt-12 md:mt-20 pt-8 border-t border-gray-100">
+                <p class="font-serif italic text-gray-400 text-sm">Bon Appétit</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Interactive Modal -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-40" onclick="closeModal()"></div>
+    <div id="modal-content" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] md:w-11/12 max-w-lg bg-white rounded-lg shadow-2xl p-6 md:p-8 z-50 hidden">
+        <button onclick="closeModal()" class="absolute top-3 right-3 md:top-4 md:right-4 text-gray-400 hover:text-gray-700 transition p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        
+        <div id="modal-body" class="text-left">
+            <!-- JS will inject content here -->
+        </div>
+    </div>
+
+    <script>
+        const courseDetails = {
+            'course-1': {
+                title: 'Seasonal Sashimi Selection',
+                keywords: 'Seasonal, Pristine, Ocean Essence',
+                script: '"Your journey begins with today\'s Seasonal Sashimi. Sourced directly from the fishing boats, we have curated a cut with the most exquisite fat marbling. We suggest enjoying it unadorned to fully appreciate the delicate, melting sweetness of the fish."'
+            },
+            'course-2': {
+                title: 'Hokkaido Scallop Nigiri',
+                keywords: 'Velvety, Sweet, Jewel of the North',
+                script: '"This course features a premium scallop sourced from Hokkaido, celebrated for its original fibrous texture. Upon tasting, you will first perceive its profound sweetness, followed by the gentle, warming harmony of our vinegar rice."'
+            },
+            'course-3': {
+                title: 'Binchotan-Grilled Kuruma Prawn',
+                keywords: 'Smoky, Succulent, Artisanal Char',
+                script: '"Prepared via direct grilling over Binchotan charcoal, this Kuruma prawn carries a distinct aroma from its toasted shell. The texture is remarkably firm and bouncy—a concentrated essence of the sea in every bite."'
+            },
+            'course-4': {
+                title: 'Zucchini & Matured Parmesan',
+                keywords: 'Crisp, Nutty, Refreshing',
+                script: '"Designed to cleanse and balance the palate, this dish pairs juicy zucchini with shavings of matured Parmesan. The savory notes of the cheese awaken the natural sweetness of the vegetable for a refreshing finish."'
+            },
+            'course-5': {
+                title: 'Penghu Squid Isobe-age',
+                keywords: 'Nori-infused, Crispy, Oceanic',
+                script: '"Featuring wild squid from Penghu, we prepare this in the \'Isobe-age\' style, infusing seaweed into the batter. It offers a delightful crispness with a faint, lingering scent of the ocean tide. Best enjoyed while warm."'
+            },
+            'course-6': {
+                title: 'Aburi Engawa Hand Roll',
+                keywords: 'Melt-in-your-mouth, Aromatic, Decadent',
+                script: '"Our signature hand roll features flounder fin, seared to activate its rich oils. We recommend enjoying it immediately to experience the fleeting moment where the warm fish oils and crisp seaweed merge on the palate."'
+            },
+            'course-7': {
+                title: 'Velouté of Wild Barracuda',
+                keywords: 'Collagen-rich, Smoky, Restorative',
+                script: '"We charcoal-grill the wild barracuda meat first to unlock its aroma, then simmer it slowly to create this natural milky-white color. It is rich in collagen—thick, warming, and deeply nourishing."'
+            },
+            'course-8': {
+                title: 'Salt-Grilled Kinki',
+                keywords: 'Ruby of the Sea, Delicate, Umami',
+                script: '"A highlight of the meal is the Kinki fish, known as the \'Ruby of the Sea.\' Its fat content is rich yet delicate. We prepare it simply with salt grilling to showcase its elegant sweetness and fine texture."'
+            },
+            'course-9': {
+                title: 'Artisanal Seafood Sausage',
+                keywords: 'Surf & Turf, Bouncy, Oceanic',
+                script: '"A playful innovation from our chef. We blend premium pork with fresh seafood to craft this handmade sausage. The texture is uniquely crisp and bouncy, revealing layers of oceanic sweetness."'
+            },
+            'course-10a': {
+                title: 'Kombu-Aged Braised Beef',
+                keywords: 'Umami-rich, Tender, Land & Sea Harmony',
+                script: '"The signature of this dish lies in the Hokkaido kombu wrapping. The umami penetrates the beef, rendering it incredibly tender while imparting a sophisticated hint of the ocean."'
+            },
+            'course-10b': {
+                title: 'Charcoal-Grilled Iberico Pork',
+                keywords: 'Acorn-fed, National Treasure, Rose-hued',
+                script: '"For the Iberico pork, we use the famed acorn-fed breed from Spain. Grilled to a perfect char outside while remaining pink within, it possesses a unique nutty aroma and a tenderness that rivals premium beef."'
+            },
+            'course-11': {
+                title: 'Caramel Cloud Brûlée',
+                keywords: 'Ethereal, Creamy, Bittersweet',
+                script: '"Our finale is the Caramel Cloud Brûlée. We have crafted a texture as light as a cloud. With every bite, the rich custard and delicate caramel notes melt effortlessly on the tongue."'
+            }
+        };
+
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalContent = document.getElementById('modal-content');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(courseId) {
+            const data = courseDetails[courseId];
+            if (!data) return;
+
+            modalBody.innerHTML = `
+                <h2 class="text-xl md:text-2xl font-medium mb-4 text-gray-900 font-serif italic">${data.title}</h2>
+                
+                <div class="mb-6">
+                    <h4 class="ui-font text-[10px] md:text-xs font-semibold text-yellow-700 tracking-widest uppercase mb-2">Flavor Profile</h4>
+                    <div class="flex flex-wrap gap-2">
+                        ${data.keywords.split(',').map(kw => `<span class="bg-gray-100 text-gray-600 text-[10px] font-medium px-3 py-1 rounded-full tracking-wide uppercase">${kw.trim()}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="ui-font text-[10px] md:text-xs font-semibold text-yellow-700 tracking-widest uppercase mb-2">Chef's Presentation</h4>
+                    <blockquote class="text-gray-600 leading-relaxed font-light border-l-2 border-yellow-600/30 pl-4 italic font-serif text-base md:text-lg">
+                        ${data.script}
+                    </blockquote>
+                </div>
+            `;
+
+            modalBackdrop.classList.remove('hidden');
+            modalContent.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.add('show');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('show');
+            setTimeout(() => {
+                modalBackdrop.classList.add('hidden');
+                modalContent.classList.add('hidden');
+                modalBody.innerHTML = '';
+            }, 300);
+        }
+        
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modalBackdrop.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
